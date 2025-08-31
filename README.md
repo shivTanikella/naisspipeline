@@ -149,14 +149,3 @@ The backend implements a sophisticated RAG pipeline:
 3. Make your changes
 4. Test both frontend and backend
 5. Submit a pull request
-
-## License
-
-This project is developed for the Nittany AI Student Society at Penn State University.
-
-## Contact
-
-For questions about this application, contact the Nittany AI Alliance:
-- Email: nittanyai@psu.edu
-- Phone: 814-867-4893
-- Address: 209A Eric J. Barron Innovation Hub, 123 S. Burrowes Street, State College, PA 16801
