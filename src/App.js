@@ -1,24 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+
+// Components
+import Navbar from './components/Navbar';
+import Chatbot from './components/Chatbot';
+
+// Pages
+import HomePage from './pages/HomePage';
+import BootcampPage from './pages/BootcampPage';
+import LeadershipPage from './pages/LeadershipPage';
+import ChallengePage from './pages/ChallengePage';
+import AdvancePage from './pages/AdvancePage';
+
+// Create theme
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#041E42', // Penn State Blue
+    },
+    secondary: {
+      main: '#9c27b0',
+    },
+  },
+  typography: {
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  },
+});
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Router>
+        <div className="App">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/bootcamp" element={<BootcampPage />} />
+            <Route path="/leadership" element={<LeadershipPage />} />
+            <Route path="/challenge" element={<ChallengePage />} />
+            <Route path="/advance" element={<AdvancePage />} />
+          </Routes>
+          <Chatbot />
+        </div>
+      </Router>
+    </ThemeProvider>
   );
 }
 
